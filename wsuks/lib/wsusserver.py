@@ -201,7 +201,8 @@ class WSUSBaseServer(BaseHTTPRequestHandler):
             data = BeautifulSoup(self.wsusUpdateHandler.report_event_batch_xml, "xml")
 
             post_data_report = BeautifulSoup(post_data, "xml")
-            self.logger.debug(f"Client Report: {post_data_report.TargetID.text}, {post_data_report.ComputerBrand.text}, {post_data_report.ComputerModel.text}, {post_data_report.ExtendedData.ReplacementStrings.string}.")
+            extended_data = getattr(post_data_report.ExtendedData, "ReplacementStrings.string", "")
+            self.logger.debug(f"Client Report: {post_data_report.TargetID.text}, {post_data_report.ComputerBrand.text}, {post_data_report.ComputerModel.text}, {extended_data}.")
 
         elif soap_action == '"http://www.microsoft.com/SoftwareDistribution/Server/SimpleAuthWebService/GetAuthorizationCookie"':
             # https://docs.microsoft.com/en-us/openspecs/windows_protocols/ms-wusp/44767c55-1e41-4589-aa01-b306e0134744
